@@ -146,6 +146,63 @@ projectFilter?.addEventListener('submit', (event) => {
     filterProjects();
 });
 
+const skillsCarousel = document.querySelector('#skills-carousel');
+if (skillsCarousel) {
+    const skillSlides = [...skillsCarousel.querySelectorAll('.skills-slide')];
+    const skillDots = [...skillsCarousel.querySelectorAll('.skill-pagination button')];
+    const slideIndex = skillsCarousel.querySelector('.skill-slide-index');
+    const slideName = skillsCarousel.querySelector('.skill-slide-name');
+    const slideStatus = skillsCarousel.querySelector('#skill-slide-status');
+    let activeSlide = 0;
+    let pointerStartX = null;
+
+    const showSkillSlide = (index, direction = 'next') => {
+        activeSlide = (index + skillSlides.length) % skillSlides.length;
+        const activeName = skillSlides[activeSlide].getAttribute('aria-label') || '';
+        skillsCarousel.dataset.direction = direction;
+        skillSlides.forEach((slide, slideNumber) => {
+            const isActive = slideNumber === activeSlide;
+            slide.hidden = !isActive;
+            slide.setAttribute('aria-hidden', String(!isActive));
+        });
+        skillDots.forEach((dot, dotNumber) => {
+            if (dotNumber === activeSlide) dot.setAttribute('aria-current', 'true');
+            else dot.removeAttribute('aria-current');
+        });
+        if (slideIndex) slideIndex.textContent = `${String(activeSlide + 1).padStart(2, '0')} / ${String(skillSlides.length).padStart(2, '0')}`;
+        if (slideName) slideName.textContent = activeName;
+        if (slideStatus) slideStatus.textContent = `Slide ${activeSlide + 1} of ${skillSlides.length}: ${activeName}`;
+    };
+
+    skillsCarousel.querySelector('[data-skill-prev]')?.addEventListener('click', () => showSkillSlide(activeSlide - 1, 'prev'));
+    skillsCarousel.querySelector('[data-skill-next]')?.addEventListener('click', () => showSkillSlide(activeSlide + 1, 'next'));
+    skillDots.forEach((dot, index) => {
+        dot.addEventListener('click', () => showSkillSlide(index, index < activeSlide ? 'prev' : 'next'));
+    });
+    skillsCarousel.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            showSkillSlide(activeSlide - 1, 'prev');
+        } else if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            showSkillSlide(activeSlide + 1, 'next');
+        }
+    });
+
+    const slidesViewport = skillsCarousel.querySelector('.skills-slides');
+    slidesViewport?.addEventListener('pointerdown', (event) => {
+        pointerStartX = event.clientX;
+    });
+    slidesViewport?.addEventListener('pointerup', (event) => {
+        if (pointerStartX === null) return;
+        const movement = event.clientX - pointerStartX;
+        pointerStartX = null;
+        if (Math.abs(movement) < 55) return;
+        showSkillSlide(activeSlide + (movement < 0 ? 1 : -1), movement < 0 ? 'next' : 'prev');
+    });
+    slidesViewport?.addEventListener('pointercancel', () => { pointerStartX = null; });
+}
+
 const contactForm = document.querySelector('#contact-form');
 contactForm?.addEventListener('submit', (event) => {
     event.preventDefault();

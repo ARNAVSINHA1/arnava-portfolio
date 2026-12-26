@@ -203,13 +203,88 @@
                         <h2>Technical toolkit</h2>
                     </div>
                 </div>
-                <div class="skills-grid">
-                    <article class="skill-category reveal"><h3>Languages</h3><div class="skill-list"><span>Java</span><span>JavaScript</span><span>TypeScript</span><span>Python</span><span>C++</span><span>SQL</span></div></article>
-                    <article class="skill-category reveal"><h3>Backend</h3><div class="skill-list"><span>Spring Boot</span><span>REST APIs</span><span>Microservices</span><span>Hibernate / JPA</span><span>JDBC</span><span>Spring Security</span><span>JWT</span><span>Node.js</span><span>Express.js</span></div></article>
-                    <article class="skill-category reveal"><h3>Frontend</h3><div class="skill-list"><span>React.js</span><span>Next.js</span><span>HTML</span><span>CSS</span></div></article>
-                    <article class="skill-category reveal"><h3>Databases</h3><div class="skill-list"><span>MySQL</span><span>PostgreSQL</span><span>MongoDB</span><span>Oracle SQL</span></div></article>
-                    <article class="skill-category reveal"><h3>Core Computer Science</h3><div class="skill-list"><span>DSA</span><span>OOP</span><span>Collections</span><span>Multithreading</span><span>DBMS</span><span>Operating Systems</span></div></article>
-                    <article class="skill-category reveal"><h3>Tools &amp; Platforms</h3><div class="skill-list"><span>Git</span><span>GitHub</span><span>Postman</span><span>Swagger</span><span>Maven</span><span>Docker</span></div></article>
+                <div class="skills-carousel reveal" id="skills-carousel" role="region" aria-roledescription="carousel" aria-label="Technical skills">
+                    <div class="skills-carousel-heading">
+                        <p class="skill-slide-label" id="skill-slide-label"><span class="skill-slide-index">01 / 06</span><span class="skill-slide-name">Languages</span></p>
+                        <div class="skill-controls">
+                            <button class="skill-arrow" type="button" data-skill-prev aria-label="Previous skill category">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+                            </button>
+                            <button class="skill-arrow" type="button" data-skill-next aria-label="Next skill category">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="skills-slides" id="skills-slides">
+                        <article class="skills-slide skills-slide--six" aria-label="Languages">
+                            <div class="skill-logo-grid">
+                                <div class="skill-logo-card"><span class="skill-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="" loading="lazy"></span><span>Java</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" loading="lazy"></span><span>JavaScript</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" loading="lazy"></span><span>TypeScript</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" loading="lazy"></span><span>Python</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="" loading="lazy"></span><span>C++</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo skill-monogram">SQL</span><span>SQL</span></div>
+                            </div>
+                        </article>
+                        <article class="skills-slide skills-slide--nine" aria-label="Backend" hidden>
+                            <div class="skill-logo-grid">
+                                <div class="skill-logo-card"><span class="skill-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt="" loading="lazy"></span><span>Spring Boot</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo skill-monogram">API</span><span>REST APIs</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo skill-monogram">MS</span><span>Microservices</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/hibernate/hibernate-original.svg" alt="" loading="lazy"></span><span>Hibernate / JPA</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo skill-monogram">JDBC</span><span>JDBC</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt="" loading="lazy"></span><span>Spring Security</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo skill-monogram">JWT</span><span>JWT</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="" loading="lazy"></span><span>Node.js</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg" alt="" loading="lazy"></span><span>Express.js</span></div>
+                            </div>
+                        </article>
+                        <article class="skills-slide skills-slide--four" aria-label="Frontend" hidden>
+                            <div class="skill-logo-grid">
+                                <div class="skill-logo-card"><span class="skill-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" loading="lazy"></span><span>React.js</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" alt="" loading="lazy"></span><span>Next.js</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" loading="lazy"></span><span>HTML</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" loading="lazy"></span><span>CSS</span></div>
+                            </div>
+                        </article>
+                        <article class="skills-slide skills-slide--four" aria-label="Databases" hidden>
+                            <div class="skill-logo-grid">
+                                <div class="skill-logo-card"><span class="skill-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" loading="lazy"></span><span>MySQL</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" loading="lazy"></span><span>PostgreSQL</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" alt="" loading="lazy"></span><span>MongoDB</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/oracle/oracle-original.svg" alt="" loading="lazy"></span><span>Oracle SQL</span></div>
+                            </div>
+                        </article>
+                        <article class="skills-slide skills-slide--six" aria-label="Core Computer Science" hidden>
+                            <div class="skill-logo-grid">
+                                <div class="skill-logo-card"><span class="skill-logo skill-monogram">DSA</span><span>DSA</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo skill-monogram">OOP</span><span>OOP</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo skill-monogram">COL</span><span>Collections</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo skill-monogram">MT</span><span>Multithreading</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo skill-monogram">DB</span><span>DBMS</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo skill-monogram">OS</span><span>Operating Systems</span></div>
+                            </div>
+                        </article>
+                        <article class="skills-slide skills-slide--six" aria-label="Tools and Platforms" hidden>
+                            <div class="skill-logo-grid">
+                                <div class="skill-logo-card"><span class="skill-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" loading="lazy"></span><span>Git</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="" loading="lazy"></span><span>GitHub</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" alt="" loading="lazy"></span><span>Postman</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/swagger/swagger-original.svg" alt="" loading="lazy"></span><span>Swagger</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/maven/maven-original.svg" alt="" loading="lazy"></span><span>Maven</span></div>
+                                <div class="skill-logo-card"><span class="skill-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="" loading="lazy"></span><span>Docker</span></div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="skill-pagination" role="group" aria-label="Choose a skill category">
+                        <button type="button" aria-label="Show Languages" aria-current="true"></button>
+                        <button type="button" aria-label="Show Backend"></button>
+                        <button type="button" aria-label="Show Frontend"></button>
+                        <button type="button" aria-label="Show Databases"></button>
+                        <button type="button" aria-label="Show Core Computer Science"></button>
+                        <button type="button" aria-label="Show Tools and Platforms"></button>
+                    </div>
+                    <p class="sr-only" id="skill-slide-status" aria-live="polite">Slide 1 of 6: Languages</p>
                 </div>
             </div>
         </section>
